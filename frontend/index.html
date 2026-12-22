@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrintFlow | Upload & Print</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Print<span>Flow.</span></div>
+        <a href="#" class="nav-link">Home</a>
+    </nav>
+
+    <main class="container">
+
+        <div class="heading">
+            <h1>Upload & Print</h1>
+            <p>Upload your document and customize your printing preferences.</p>
+        </div>
+
+        <form id="printForm">
+
+            <!-- File Upload -->
+            <section class="card">
+                <h2>1. Upload Document</h2>
+
+                <label for="fileInput" class="upload-box" id="uploadBox">
+                    <div class="upload-icon">↑</div>
+                    <h3>Drag and drop your PDF here</h3>
+                    <p>or click to browse files</p>
+                    <span>PDF files only · Maximum 20 MB</span>
+                </label>
+
+                <input type="file" id="fileInput" accept=".pdf,application/pdf" hidden>
+
+                <div id="fileDetails" class="file-details hidden">
+                    <div>
+                        <strong id="fileName"></strong>
+                        <p id="fileSize"></p>
+                    </div>
+                    <button type="button" id="removeFile" class="remove-btn">
+                        Remove
+                    </button>
+                </div>
+            </section>
+
+            <!-- Print Settings -->
+            <section class="card">
+                <h2>2. Printing Preferences</h2>
+
+                <div class="form-group">
+                    <label for="copies">Number of Copies</label>
+                    <input type="number" id="copies"
+                           min="1" max="20" value="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Print Type</label>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="printType"
+                                   value="black-white" checked>
+                            Black & White
+                        </label>
+
+                        <label class="option">
+                            <input type="radio" name="printType"
+                                   value="colour">
+                            Colour
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Page Selection</label>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="pageMode"
+                                   value="all" checked>
+                            All Pages
+                        </label>
+
+                        <label class="option">
+                            <input type="radio" name="pageMode"
+                                   value="custom">
+                            Custom Pages
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group hidden" id="customPagesGroup">
+                    <label for="pages">Enter Page Numbers</label>
+                    <input type="text" id="pages"
+                           placeholder="Example: 1-5, 8, 10-12">
+                    <small>Use commas and hyphens for page ranges.</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Page Sides</label>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="sides"
+                                   value="single" checked>
+                            Single-sided
+                        </label>
+
+                        <label class="option">
+                            <input type="radio" name="sides"
+                                   value="double">
+                            Double-sided
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Submit -->
+            <section class="card summary">
+                <h2>3. Submit Request</h2>
+                <p>Your document will be sent to the Xerox shop for processing.</p>
+
+                <button type="submit" id="submitBtn">
+                    Submit Print Request
+                </button>
+
+                <p id="statusMessage" role="status"></p>
+            </section>
+
+        </form>
+    </main>
+
+    <footer>
+        © 2026 PrintFlow | College Printing System
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
