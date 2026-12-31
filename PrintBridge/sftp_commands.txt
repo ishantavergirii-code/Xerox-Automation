@@ -1,0 +1,3 @@
+cd /home/userx/Documents/Xerox-Automation-master/backend/uploads
+lcd C:/Users/Ishan/Desktop/PrintBridge/incoming
+get *.pdf
